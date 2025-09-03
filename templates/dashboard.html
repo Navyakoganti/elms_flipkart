@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.username }} (Employee)</h2>
+<a href="{{ url_for('apply_leave') }}" class="btn btn-success mb-3">Apply for Leave</a>
+<h3>Your Leave Requests</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Start Date</th><th>End Date</th><th>Reason</th><th>Status</th><th>Applied On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.start_date }}</td>
+            <td>{{ leave.end_date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>{{ leave.status }}</td>
+            <td>{{ leave.applied_on.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No leave requests found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

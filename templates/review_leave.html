@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Leave</title>
+</head>
+<body>
+    <h2>Review Leave Request</h2>
+
+    <p><b>Employee:</b> {{ leave.user.username }}</p>
+    <p><b>Reason:</b> {{ leave.reason }}</p>
+    <p><b>Start Date:</b> {{ leave.start_date }}</p>
+    <p><b>End Date:</b> {{ leave.end_date }}</p>
+    <p><b>Status:</b> {{ leave.status }}</p>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <p>
+            {{ form.status.label }} <br>
+            {{ form.status() }}
+        </p>
+        <p>{{ form.submit() }}</p>
+    </form>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

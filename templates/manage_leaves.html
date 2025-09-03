@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Leave Requests</title>
+</head>
+<body>
+    <h2>Leave Requests</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Employee</th>
+            <th>Reason</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        {% for leave in leaves %}
+        <tr>
+            <td>{{ leave.user.username }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>{{ leave.start_date }}</td>
+            <td>{{ leave.end_date }}</td>
+            <td>{{ leave.status }}</td>
+            <td>
+                <a href="{{ url_for('review_leave', leave_id=leave.id) }}">Review</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body>
+</html>
